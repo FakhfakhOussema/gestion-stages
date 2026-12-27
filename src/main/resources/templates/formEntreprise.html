@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+<title>Entreprises</title>
+</head>
+<body>
+<section class="container" layout:fragment="content">
+   <h2 th:text="${entreprise.id == null} ? 'Ajouter une entreprise' : 'Modifier l’entreprise'"></h2>
+   <p class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></p>
+   <form class="col-md-6" th:action="@{/admin/entreprises}" th:object="${entreprise}" method="post">
+      <input type="hidden" th:field="*{id}"/>
+      <div class="form-group">
+         <label for="raisonSociale">Raison sociale</label>
+         <input class="form-control" type="text" th:field="*{raisonSociale}"/>
+         <span class="red" th:errors="*{raisonSociale}"></span>
+      </div>
+      <div class="form-group">
+         <label for="adresse">Adresse</label>
+         <input class="form-control" type="text" th:field="*{adresse}"/>
+         <span class="red" th:errors="*{adresse}"></span>
+      </div>
+      <div class="form-group">
+         <label for="email">Email</label>
+         <input class="form-control" type="email" th:field="*{email}"/>
+         <span class="red" th:errors="*{email}"></span>
+      </div>
+      <div class="form-group">
+         <label for="telephone">Téléphone</label>
+         <input class="form-control" type="text" th:field="*{telephone}"/>
+         <span class="red" th:errors="*{telephone}"></span>
+      </div>
+      <button class="btn btn-primary" type="submit">Enregistrer</button>
+      <a class="btn btn-default" th:href="@{/admin/entreprises}">Annuler</a>
+   </form>
+</section>
+</body>
+</html>
