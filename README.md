@@ -10,7 +10,7 @@ Réalisé par Oussema Fakhfakh et Ala Elloumi.
 2. Lancer `mvnw spring-boot:run` (Windows) ou `./mvnw spring-boot:run` (Linux, macOS).
 3. Ouvrir http://localhost:8080
 
-La base `gestion_stages` est créée automatiquement.
+La base `gestion_stages` est créée automatiquement, avec un compte administrateur : `admin` / `admin`.
 
 ## Lancer les tests
 
