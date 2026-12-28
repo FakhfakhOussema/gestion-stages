@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Espace enseignant</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/suivi.css">
+</head>
+<body>
+<nav class="navbar navbar-inverse navbar-static-top">
+    <div class="container">
+        <span class="navbar-brand">Espace enseignant</span>
+        <form class="navbar-form navbar-right" action="/logout" method="post">
+            <button class="btn btn-default btn-sm">Déconnexion</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <div id="message"></div>
+    <div class="row">
+        <div class="col-md-4">
+            <h3>Étudiants affectés</h3>
+            <div id="stages" class="list-group"></div>
+        </div>
+
+        <div class="col-md-8 cache" id="detail">
+            <h3 id="titre"></h3>
+            <p id="infos"></p>
+
+            <h4>Étapes</h4>
+            <div id="etapes"></div>
+
+            <h4>Réunions de suivi</h4>
+            <div id="reunions"></div>
+            <form id="formReunion" class="well">
+                <input type="hidden" id="reunionId">
+                <div class="form-group">
+                    <label for="reunionDate">Date et heure</label>
+                    <input type="datetime-local" id="reunionDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="reunionSujet">Sujet</label>
+                    <input type="text" id="reunionSujet" class="form-control" maxlength="150" required>
+                </div>
+                <div class="form-group">
+                    <label for="reunionCompteRendu">Compte rendu</label>
+                    <textarea id="reunionCompteRendu" class="form-control" maxlength="1000"></textarea>
+                </div>
+                <button class="btn btn-primary">Enregistrer la réunion</button>
+            </form>
+
+            <h4>Observations et recommandations</h4>
+            <div id="observations"></div>
+            <form id="formObservation" class="well">
+                <div class="form-group">
+                    <label for="observationType">Type</label>
+                    <select id="observationType" class="form-control">
+                        <option value="OBSERVATION">Observation</option>
+                        <option value="RECOMMANDATION">Recommandation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="observationContenu">Contenu</label>
+                    <textarea id="observationContenu" class="form-control" maxlength="1000" required></textarea>
+                </div>
+                <button class="btn btn-primary">Ajouter</button>
+            </form>
+
+            <h4>Avancements déclarés</h4>
+            <div id="avancements"></div>
+
+            <h4>Livrables</h4>
+            <div id="livrables"></div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/commun.js"></script>
+<script src="../js/enseignant.js"></script>
+</body>
+</html>

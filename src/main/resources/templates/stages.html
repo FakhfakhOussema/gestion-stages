@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+<title>Stages</title>
+</head>
+<body>
+<section class="container" layout:fragment="content">
+   <h2>Stages</h2>
+   <p class="alert alert-success" th:if="${message}" th:text="${message}"></p>
+   <p class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></p>
+   <p><a class="btn btn-success" th:href="@{/admin/stages/nouveau}">Ajouter un stage</a></p>
+   <table class="table table-striped">
+      <thead>
+      <tr><th>Étudiant</th><th>Sujet</th><th>Entreprise</th><th>Début</th><th>Fin</th><th>Statut</th><th>Encadrant</th><th>Actions</th></tr>
+      </thead>
+      <tbody>
+      <tr th:each="s : ${stages}">
+         <td th:text="${s.etudiant.prenom + ' ' + s.etudiant.nom}"></td>
+         <td th:text="${s.sujet}"></td>
+         <td th:text="${s.entreprise.raisonSociale}"></td>
+         <td th:text="${#temporals.format(s.dateDebut, 'dd/MM/yyyy')}"></td>
+         <td th:text="${#temporals.format(s.dateFin, 'dd/MM/yyyy')}"></td>
+         <td th:text="${s.statut}"></td>
+         <td>
+            <form class="form-inline" th:action="@{/admin/stages/{id}/encadrant(id=${s.id})}" method="post">
+               <select class="form-control input-sm" name="enseignantId">
+                  <option value="">Aucun</option>
+                  <option th:each="e : ${enseignants}" th:value="${e.id}" th:text="${e.prenom + ' ' + e.nom}"
+                          th:selected="${s.encadrant != null and s.encadrant.id == e.id}"></option>
+               </select>
+               <button class="btn btn-primary btn-sm" type="submit">Affecter</button>
+            </form>
+         </td>
+         <td>
+            <a class="btn btn-default btn-sm" th:href="@{/admin/stages/{id}(id=${s.id})}">Modifier</a>
+            <form style="display: inline" th:action="@{/admin/stages/{id}/supprimer(id=${s.id})}" method="post"
+                  onsubmit="return confirm('Supprimer le stage et tout son suivi ?')">
+               <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
+            </form>
+         </td>
+      </tr>
+      </tbody>
+   </table>
+</section>
+</body>
+</html>

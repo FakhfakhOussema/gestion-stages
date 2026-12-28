@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Espace étudiant</title>
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/suivi.css">
+</head>
+<body>
+<nav class="navbar navbar-inverse navbar-static-top">
+    <div class="container">
+        <span class="navbar-brand">Espace étudiant</span>
+        <form class="navbar-form navbar-right" action="/logout" method="post">
+            <button class="btn btn-default btn-sm">Déconnexion</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container">
+    <div id="message"></div>
+
+    <div id="contenu" class="cache">
+    <h3 id="titre"></h3>
+    <p id="infos"></p>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h4>Avancement de mes travaux</h4>
+            <div id="avancements"></div>
+            <form id="formAvancement" class="well">
+                <div class="form-group">
+                    <label for="avancementPourcentage">Pourcentage</label>
+                    <input type="number" id="avancementPourcentage" class="form-control" min="0" max="100" required>
+                </div>
+                <div class="form-group">
+                    <label for="avancementDescription">Description</label>
+                    <textarea id="avancementDescription" class="form-control" maxlength="1000" required></textarea>
+                </div>
+                <button class="btn btn-primary">Déclarer</button>
+            </form>
+
+            <h4>Mes livrables</h4>
+            <div id="livrables"></div>
+            <form id="formLivrable" class="well">
+                <div class="form-group">
+                    <label for="livrableTitre">Titre</label>
+                    <input type="text" id="livrableTitre" class="form-control" maxlength="150" required>
+                </div>
+                <div class="form-group">
+                    <label for="livrableLien">Lien</label>
+                    <input type="url" id="livrableLien" class="form-control" placeholder="https://..." required>
+                </div>
+                <button class="btn btn-primary">Déposer</button>
+            </form>
+        </div>
+
+        <div class="col-md-6">
+            <h4>Étapes du stage</h4>
+            <div id="etapes"></div>
+
+            <h4>Observations de mon encadrant</h4>
+            <div id="observations"></div>
+
+            <h4>Réunions de suivi</h4>
+            <div id="reunions"></div>
+        </div>
+    </div>
+    </div>
+</div>
+
+<script src="../js/commun.js"></script>
+<script src="../js/etudiant.js"></script>
+</body>
+</html>
