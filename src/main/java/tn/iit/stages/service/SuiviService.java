@@ -14,7 +14,9 @@ import tn.iit.stages.dto.ObservationDto;
 import tn.iit.stages.dto.ReunionDto;
 import tn.iit.stages.dto.StageDto;
 import tn.iit.stages.dto.SuiviDto;
+import tn.iit.stages.model.Avancement;
 import tn.iit.stages.model.Etape;
+import tn.iit.stages.model.Livrable;
 import tn.iit.stages.model.Observation;
 import tn.iit.stages.model.Reunion;
 import tn.iit.stages.model.Stage;
@@ -109,7 +111,29 @@ public class SuiviService {
 		return EtapeDto.de(etape);
 	}
 
+	// ---- Espace étudiant ----
+
+	public SuiviDto suiviPourEtudiant(String login) {
+		return suivi(stageDeLEtudiant(login));
+	}
+
+	public AvancementDto declarerAvancement(AvancementDto dto, String login) {
+		Stage stage = stageDeLEtudiant(login);
+		return AvancementDto.de(avancementRepos
+				.save(new Avancement(LocalDate.now(), dto.pourcentage(), dto.description(), stage)));
+	}
+
+	public LivrableDto deposerLivrable(LivrableDto dto, String login) {
+		Stage stage = stageDeLEtudiant(login);
+		return LivrableDto.de(livrableRepos.save(new Livrable(dto.titre(), dto.lien(), LocalDate.now(), stage)));
+	}
+
 	// ---- Méthodes internes ----
+
+	private Stage stageDeLEtudiant(String login) {
+		return stageRepos.findByEtudiantUtilisateurUsername(login)
+				.orElseThrow(() -> new IntrouvableException("Aucun stage ne vous est encore attribué"));
+	}
 
 	private Stage stageEncadre(Long id, String login) {
 		Stage stage = stageRepos.findById(id).orElseThrow(() -> new IntrouvableException("Stage introuvable"));
