@@ -1,15 +1,14 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
 <head>
-<meta charset="utf-8"/>
-<title>Gestion des stages</title>
-<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
-<link rel="stylesheet" th:href="@{/css/style.css}"/>
+<title>Espace administrateur</title>
 </head>
 <body>
-<div class="container spacer">
-   <h1>Gestion des stages</h1>
-   <p>L'application est démarrée.</p>
-</div>
+<section class="container" layout:fragment="content">
+   <h2>Espace administrateur</h2>
+   <p>Bienvenue dans la gestion des stages.</p>
+</section>
 </body>
 </html>

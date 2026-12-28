@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+<meta charset="utf-8"/>
+<title>Gestion des stages</title>
+<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}"/>
+<link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<nav class="navbar navbar-default">
+   <div class="container">
+      <ul class="nav navbar-nav">
+         <li><a th:href="@{/admin}">Accueil</a></li>
+      </ul>
+      <form class="navbar-right" th:action="@{/logout}" method="post">
+         <button class="btn btn-default navbar-btn" type="submit">Déconnexion</button>
+      </form>
+   </div>
+</nav>
+<section class="container" layout:fragment="content"></section>
+</body>
+</html>
