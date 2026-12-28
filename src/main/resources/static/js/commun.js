@@ -1,5 +1,40 @@
 // Fonctions utilisées par les deux pages
 
+// Appelle l'API REST et renvoie la réponse JSON, ou une erreur avec le message du serveur
+async function appelerApi(url, methode = 'GET', corps = null) {
+    const options = { method: methode, headers: { 'Accept': 'application/json' } };
+    if (corps) {
+        options.headers['Content-Type'] = 'application/json';
+        options.body = JSON.stringify(corps);
+    }
+    const reponse = await fetch(url, options);
+    if (reponse.status === 401) {
+        window.location.href = '/login';
+        throw new Error('Votre session a expiré');
+    }
+    const texte = await reponse.text();
+    if (!reponse.ok) {
+        let message = 'Erreur ' + reponse.status;
+        try {
+            message = JSON.parse(texte).message || message;
+        } catch (e) {
+            // la réponse n'est pas du JSON : on garde le code d'erreur
+        }
+        throw new Error(message);
+    }
+    return texte ? JSON.parse(texte) : null;
+}
+
+// Exécute une action et affiche son résultat ou son erreur
+async function executer(action, messageSucces) {
+    try {
+        await action();
+        if (messageSucces) afficherMessage(messageSucces, 'success');
+    } catch (erreur) {
+        afficherMessage(erreur.message, 'danger');
+    }
+}
+
 // Évite que du texte saisi par un utilisateur soit interprété comme du HTML
 function echapper(texte) {
     const div = document.createElement('div');
