@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+<title>Statistiques</title>
+</head>
+<body>
+<section class="container" layout:fragment="content">
+   <h2>Statistiques</h2>
+   <p>Nombre total de stages : <strong th:text="${total}"></strong></p>
+   <p>Stages sans encadrant : <strong th:text="${sansEncadrant}"></strong></p>
+   <div class="row">
+      <div class="col-md-4">
+         <h3>Par statut</h3>
+         <table class="table table-striped">
+            <tr th:each="l : ${parStatut}">
+               <td th:text="${l.libelle}"></td>
+               <td class="text-right" th:text="${l.total}"></td>
+            </tr>
+         </table>
+      </div>
+      <div class="col-md-4">
+         <h3>Par entreprise</h3>
+         <table class="table table-striped">
+            <tr th:each="l : ${parEntreprise}">
+               <td th:text="${l.libelle}"></td>
+               <td class="text-right" th:text="${l.total}"></td>
+            </tr>
+         </table>
+      </div>
+      <div class="col-md-4">
+         <h3>Par enseignant</h3>
+         <table class="table table-striped">
+            <tr th:each="l : ${parEnseignant}">
+               <td th:text="${l.libelle}"></td>
+               <td class="text-right" th:text="${l.total}"></td>
+            </tr>
+         </table>
+      </div>
+   </div>
+</section>
+</body>
+</html>

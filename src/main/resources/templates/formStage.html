@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+<title>Stages</title>
+</head>
+<body>
+<section class="container" layout:fragment="content">
+   <h2 th:text="${stage.id == null} ? 'Ajouter un stage' : 'Modifier le stage'"></h2>
+   <p class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></p>
+   <form class="col-md-6" th:action="@{/admin/stages}" th:object="${stage}" method="post">
+      <input type="hidden" th:field="*{id}"/>
+      <div class="form-group">
+         <label for="sujet">Sujet</label>
+         <input class="form-control" type="text" th:field="*{sujet}"/>
+         <span class="red" th:errors="*{sujet}"></span>
+      </div>
+      <div class="form-group">
+         <label for="dateDebut">Date de début</label>
+         <input class="form-control" type="date" th:field="*{dateDebut}"/>
+         <span class="red" th:errors="*{dateDebut}"></span>
+      </div>
+      <div class="form-group">
+         <label for="dateFin">Date de fin</label>
+         <input class="form-control" type="date" th:field="*{dateFin}"/>
+         <span class="red" th:errors="*{dateFin}"></span>
+      </div>
+      <div class="form-group">
+         <label for="statut">Statut</label>
+         <select class="form-control" th:field="*{statut}">
+            <option th:each="x : ${statuts}" th:value="${x}" th:text="${x}"></option>
+         </select>
+         <span class="red" th:errors="*{statut}"></span>
+      </div>
+      <div class="form-group">
+         <label for="etudiant">Étudiant</label>
+         <select class="form-control" th:field="*{etudiant}">
+            <option value="">Choisir</option>
+            <option th:each="x : ${etudiants}" th:value="${x.id}" th:text="${x.prenom + ' ' + x.nom}"></option>
+         </select>
+         <span class="red" th:errors="*{etudiant}"></span>
+      </div>
+      <div class="form-group">
+         <label for="entreprise">Entreprise</label>
+         <select class="form-control" th:field="*{entreprise}">
+            <option value="">Choisir</option>
+            <option th:each="x : ${entreprises}" th:value="${x.id}" th:text="${x.raisonSociale}"></option>
+         </select>
+         <span class="red" th:errors="*{entreprise}"></span>
+      </div>
+      <div class="form-group">
+         <label for="encadrant">Encadrant</label>
+         <select class="form-control" th:field="*{encadrant}">
+            <option value="">Aucun</option>
+            <option th:each="x : ${enseignants}" th:value="${x.id}" th:text="${x.prenom + ' ' + x.nom}"></option>
+         </select>
+         <span class="red" th:errors="*{encadrant}"></span>
+      </div>
+      <button class="btn btn-primary" type="submit">Enregistrer</button>
+      <a class="btn btn-default" th:href="@{/admin/stages}">Annuler</a>
+   </form>
+</section>
+</body>
+</html>
