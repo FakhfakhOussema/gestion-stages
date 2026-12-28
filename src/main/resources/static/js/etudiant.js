@@ -1,30 +1,51 @@
-function afficherStage(s) {
+async function chargerStage() {
+    afficherSuivi(await appelerApi('/api/etudiant/stage'));
+}
+
+function afficherSuivi(suivi) {
+    const s = suivi.stage;
+    document.getElementById('contenu').classList.remove('cache');
     document.getElementById('titre').textContent = s.sujet;
     document.getElementById('infos').textContent = s.entreprise + ', encadrant : ' + (s.encadrant || 'non affecté') + ', du '
         + formaterDate(s.dateDebut) + ' au ' + formaterDate(s.dateFin) + ' (' + s.statut + ')';
 
-    afficherListe('etapes', s.etapes, e =>
+    afficherListe('etapes', suivi.etapes, e =>
         '<p' + (e.validee ? ' class="etape-validee"' : '') + '>' + e.ordre + '. ' + echapper(e.intitule)
         + (e.validee ? ' : validée le ' + formaterDate(e.dateValidation) : ' : en attente') + '</p>',
         'Aucune étape.');
-    afficherListe('reunions', s.reunions, r =>
+    afficherListe('reunions', suivi.reunions, r =>
         '<p>' + formaterDate(r.dateHeure) + ' : ' + echapper(r.sujet)
         + '<br><small>' + echapper(r.compteRendu) + '</small></p>',
         'Aucune réunion.');
-    afficherListe('observations', s.observations, modeleObservation, 'Aucune observation.');
-    afficherListe('avancements', s.avancements, modeleAvancement, 'Aucun avancement déclaré.');
-    afficherListe('livrables', s.livrables, modeleLivrable, 'Aucun livrable déposé.');
+    afficherListe('observations', suivi.observations, modeleObservation, 'Aucune observation.');
+    afficherListe('avancements', suivi.avancements, modeleAvancement, 'Aucun avancement déclaré.');
+    afficherListe('livrables', suivi.livrables, modeleLivrable, 'Aucun livrable déposé.');
 }
 
-// Ces actions seront reliées à l'API REST dans la branche feature/api-etudiant
 document.getElementById('formAvancement').addEventListener('submit', e => {
     e.preventDefault();
-    afficherMessage('Maquette : la déclaration sera reliée à l\'API.', 'info');
+    const avancement = {
+        pourcentage: Number(document.getElementById('avancementPourcentage').value),
+        description: document.getElementById('avancementDescription').value
+    };
+    executer(async () => {
+        await appelerApi('/api/etudiant/avancements', 'POST', avancement);
+        document.getElementById('formAvancement').reset();
+        await chargerStage();
+    }, 'Avancement déclaré.');
 });
 
 document.getElementById('formLivrable').addEventListener('submit', e => {
     e.preventDefault();
-    afficherMessage('Maquette : le dépôt sera relié à l\'API.', 'info');
+    const livrable = {
+        titre: document.getElementById('livrableTitre').value,
+        lien: document.getElementById('livrableLien').value
+    };
+    executer(async () => {
+        await appelerApi('/api/etudiant/livrables', 'POST', livrable);
+        document.getElementById('formLivrable').reset();
+        await chargerStage();
+    }, 'Livrable déposé.');
 });
 
-afficherStage(STAGES_EXEMPLE[0]);
+executer(chargerStage);
