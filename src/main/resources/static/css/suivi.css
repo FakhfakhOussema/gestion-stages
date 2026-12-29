@@ -1,3 +1,51 @@
-body { padding-bottom: 40px; }
-.etape-validee { color: #3c763d; }
-.cache { display: none; }
+/* Pages de suivi : enseignant et étudiant */
+
+.cache { display: none !important; }
+
+/* Résultat d'une action, toujours visible en haut de la page */
+#message { box-shadow: 0 4px 16px rgba(30, 43, 46, .18); margin: 0; max-width: 360px; left: 50%; padding: 10px 16px; position: fixed; top: 68px; transform: translateX(-50%); width: max-content; z-index: 10; }
+#message:empty { display: none; }
+
+/* Étudiants encadrés */
+.etudiant { background: #fff; border: 1px solid var(--bordure); border-radius: 8px; display: block; margin-bottom: 8px; padding: 12px 14px; text-align: left; width: 100%; }
+.etudiant:hover { background: var(--principal-clair); }
+.etudiant.actif { background: var(--principal-clair); border-color: var(--principal); }
+.etudiant strong, .etudiant small { display: block; }
+.etudiant small { color: var(--texte-doux); }
+
+/* Résumé du stage */
+.resume { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; margin: 18px 0 0; }
+.resume dt { color: var(--texte-doux); font-size: 13px; font-weight: 400; }
+.resume dd { font-weight: 600; }
+
+/* Les quatre étapes du stage */
+.etapes { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.etape { border-top: 4px solid #cfd9d9; padding-top: 10px; }
+.etape strong, .etape small { display: block; }
+.etape small { color: var(--texte-doux); }
+.etape .btn { margin-top: 8px; }
+.etape-validee { border-color: var(--vert); }
+.etape-validee small { color: var(--vert); }
+
+/* Onglets */
+.onglets { border-bottom: 1px solid var(--bordure); display: flex; gap: 4px; margin-bottom: 20px; overflow-x: auto; padding: 4px 4px 0; }
+.onglets button { background: none; border: 0; border-bottom: 3px solid transparent; color: var(--texte-doux); font-weight: 600; padding: 10px 14px; white-space: nowrap; }
+.onglets button:hover { color: var(--texte); }
+.onglets button[aria-selected="true"] { border-color: var(--principal); color: var(--principal); }
+
+/* Éléments d'une liste de suivi */
+.element { border-bottom: 1px solid #edf1f1; margin-bottom: 14px; overflow-wrap: anywhere; padding-bottom: 14px; }
+.element:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.element p { margin: 4px 0 0; }
+.element .actions { margin-top: 8px; }
+.element .jauge { margin-top: 8px; }
+.element-titre { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between; }
+.element-titre span:last-child { color: var(--texte-doux); }
+output { color: inherit; display: inline; font-size: inherit; padding: 0; }
+input[type="range"] { accent-color: var(--principal); }
+
+@media (max-width: 991px) {
+	.resume { justify-content: flex-start; }
+	.col-md-6 + .col-md-6 { margin-top: 28px; }
+	#stages { margin-bottom: 20px; }
+}
