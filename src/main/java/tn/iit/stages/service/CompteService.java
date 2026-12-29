@@ -3,19 +3,27 @@ package tn.iit.stages.service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import tn.iit.stages.dto.CompteDto;
 import tn.iit.stages.model.Role;
 import tn.iit.stages.model.Utilisateur;
+import tn.iit.stages.repository.EnseignantRepository;
+import tn.iit.stages.repository.EtudiantRepository;
 import tn.iit.stages.repository.UtilisateurRepository;
 
-// Comptes de connexion des étudiants et des enseignants
+// Comptes de connexion
 @Service
 public class CompteService {
 
 	private final UtilisateurRepository utilisateurRepos;
+	private final EtudiantRepository etudiantRepos;
+	private final EnseignantRepository enseignantRepos;
 	private final PasswordEncoder encoder;
 
-	public CompteService(UtilisateurRepository utilisateurRepos, PasswordEncoder encoder) {
+	public CompteService(UtilisateurRepository utilisateurRepos, EtudiantRepository etudiantRepos,
+			EnseignantRepository enseignantRepos, PasswordEncoder encoder) {
 		this.utilisateurRepos = utilisateurRepos;
+		this.etudiantRepos = etudiantRepos;
+		this.enseignantRepos = enseignantRepos;
 		this.encoder = encoder;
 	}
 
@@ -36,6 +44,20 @@ public class CompteService {
 		}
 		if (!password.isBlank())
 			compte.setPassword(encoder.encode(password));
+	}
+
+	// nom et rôle de l'utilisateur connecté ; l'administrateur n'a que son login
+	public CompteDto connecte(String login) {
+		Role role = utilisateurRepos.findByUsername(login)
+				.orElseThrow(() -> new IntrouvableException("Compte introuvable")).getRole();
+		String nom = switch (role) {
+			case ETUDIANT -> etudiantRepos.findByUtilisateurUsername(login)
+					.map(e -> e.getPrenom() + " " + e.getNom()).orElse(login);
+			case ENSEIGNANT -> enseignantRepos.findByUtilisateurUsername(login)
+					.map(e -> e.getPrenom() + " " + e.getNom()).orElse(login);
+			case ADMIN -> login;
+		};
+		return new CompteDto(login, nom, role);
 	}
 
 	private void verifierLoginLibre(String username) {
