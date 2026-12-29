@@ -3,24 +3,24 @@ async function chargerStage() {
 }
 
 function afficherSuivi(suivi) {
-    const s = suivi.stage;
     document.getElementById('contenu').classList.remove('cache');
-    document.getElementById('titre').textContent = s.sujet;
-    document.getElementById('infos').textContent = s.entreprise + ', encadrant : ' + (s.encadrant || 'non affecté') + ', du '
-        + formaterDate(s.dateDebut) + ' au ' + formaterDate(s.dateFin) + ' (' + s.statut + ')';
+    afficherResume(suivi, 'Encadrant', suivi.stage.encadrant || 'non affecté');
+    // le curseur part du dernier avancement déclaré
+    choisirPourcentage(suivi.avancements.length ? suivi.avancements[0].pourcentage : 0);
 
-    afficherListe('etapes', suivi.etapes, e =>
-        '<p' + (e.validee ? ' class="etape-validee"' : '') + '>' + e.ordre + '. ' + echapper(e.intitule)
-        + (e.validee ? ' : validée le ' + formaterDate(e.dateValidation) : ' : en attente') + '</p>',
-        'Aucune étape.');
-    afficherListe('reunions', suivi.reunions, r =>
-        '<p>' + formaterDate(r.dateHeure) + ' : ' + echapper(r.sujet)
-        + '<br><small>' + echapper(r.compteRendu) + '</small></p>',
-        'Aucune réunion.');
+    afficherListe('etapes', suivi.etapes, e => modeleEtape(e), 'Aucune étape.');
+    afficherListe('reunions', suivi.reunions, r => modeleReunion(r), 'Aucune réunion.');
     afficherListe('observations', suivi.observations, modeleObservation, 'Aucune observation.');
     afficherListe('avancements', suivi.avancements, modeleAvancement, 'Aucun avancement déclaré.');
     afficherListe('livrables', suivi.livrables, modeleLivrable, 'Aucun livrable déposé.');
 }
+
+function choisirPourcentage(valeur) {
+    document.getElementById('avancementPourcentage').value = valeur;
+    document.getElementById('valeurPourcentage').textContent = document.getElementById('avancementPourcentage').value;
+}
+
+document.getElementById('avancementPourcentage').addEventListener('input', e => choisirPourcentage(e.target.value));
 
 document.getElementById('formAvancement').addEventListener('submit', e => {
     e.preventDefault();

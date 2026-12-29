@@ -5,70 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Espace étudiant</title>
     <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/suivi.css">
 </head>
 <body>
-<nav class="navbar navbar-inverse navbar-static-top">
+<nav class="barre">
     <div class="container">
-        <span class="navbar-brand">Espace étudiant</span>
-        <form class="navbar-form navbar-right" action="/logout" method="post">
-            <button class="btn btn-default btn-sm">Déconnexion</button>
-        </form>
+        <span class="marque">Gestion des stages : espace étudiant</span>
+        <details class="compte" id="compte">
+           <summary><span><strong id="compteNom">Mon compte</strong><small id="compteRole"></small></span></summary>
+           <div class="compte-menu">
+              <p id="compteLogin" class="texte-doux"></p>
+              <form action="/logout" method="post">
+                 <button class="btn btn-danger btn-block" type="submit">Déconnexion</button>
+              </form>
+           </div>
+        </details>
     </div>
 </nav>
 
 <div class="container">
-    <div id="message"></div>
-
+    <div id="message" role="status"></div>
     <div id="contenu" class="cache">
-    <h3 id="titre"></h3>
-    <p id="infos"></p>
-
-    <div class="row">
-        <div class="col-md-6">
-            <h4>Avancement de mes travaux</h4>
-            <div id="avancements"></div>
-            <form id="formAvancement" class="well">
-                <div class="form-group">
-                    <label for="avancementPourcentage">Pourcentage</label>
-                    <input type="number" id="avancementPourcentage" class="form-control" min="0" max="100" required>
-                </div>
-                <div class="form-group">
-                    <label for="avancementDescription">Description</label>
-                    <textarea id="avancementDescription" class="form-control" maxlength="1000" required></textarea>
-                </div>
-                <button class="btn btn-primary">Déclarer</button>
-            </form>
-
-            <h4>Mes livrables</h4>
-            <div id="livrables"></div>
-            <form id="formLivrable" class="well">
-                <div class="form-group">
-                    <label for="livrableTitre">Titre</label>
-                    <input type="text" id="livrableTitre" class="form-control" maxlength="150" required>
-                </div>
-                <div class="form-group">
-                    <label for="livrableLien">Lien</label>
-                    <input type="url" id="livrableLien" class="form-control" placeholder="https://..." required>
-                </div>
-                <button class="btn btn-primary">Déposer</button>
-            </form>
+        <div class="carte">
+            <h2 id="titre"></h2>
+            <dl id="infos" class="resume"></dl>
         </div>
 
-        <div class="col-md-6">
-            <h4>Étapes du stage</h4>
-            <div id="etapes"></div>
-
-            <h4>Observations de mon encadrant</h4>
-            <div id="observations"></div>
-
-            <h4>Réunions de suivi</h4>
-            <div id="reunions"></div>
+        <div class="carte">
+            <h3>Étapes du stage</h3>
+            <div id="etapes" class="etapes"></div>
         </div>
-    </div>
+
+        <div class="carte">
+            <div class="onglets" role="tablist">
+                <button type="button" role="tab" data-onglet="ongletAvancement" aria-selected="true">Mon avancement</button>
+                <button type="button" role="tab" data-onglet="ongletLivrables" aria-selected="false">Mes livrables</button>
+                <button type="button" role="tab" data-onglet="ongletEncadrant" aria-selected="false">Suivi de l'encadrant</button>
+            </div>
+
+            <div id="ongletAvancement" class="row">
+                <div class="col-md-6">
+                    <h4>Avancements déclarés</h4>
+                    <div id="avancements"></div>
+                </div>
+                <form id="formAvancement" class="col-md-6">
+                    <h4>Déclarer un avancement</h4>
+                    <div class="form-group">
+                        <label for="avancementPourcentage">Pourcentage : <output id="valeurPourcentage">0</output> %</label>
+                        <input type="range" id="avancementPourcentage" min="0" max="100" step="5" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="avancementDescription" class="obligatoire">Travail réalisé</label>
+                        <textarea id="avancementDescription" class="form-control" maxlength="1000" required></textarea>
+                    </div>
+                    <button class="btn btn-primary">Déclarer</button>
+                </form>
+            </div>
+
+            <div id="ongletLivrables" class="row cache">
+                <div class="col-md-6">
+                    <h4>Livrables déposés</h4>
+                    <div id="livrables"></div>
+                </div>
+                <form id="formLivrable" class="col-md-6">
+                    <h4>Déposer un livrable</h4>
+                    <div class="form-group">
+                        <label for="livrableTitre" class="obligatoire">Titre</label>
+                        <input type="text" id="livrableTitre" class="form-control" maxlength="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="livrableLien" class="obligatoire">Lien</label>
+                        <input type="url" id="livrableLien" class="form-control" placeholder="https://..." required>
+                        <span class="help-block">Lien Google Drive, GitHub ou autre</span>
+                    </div>
+                    <button class="btn btn-primary">Déposer</button>
+                </form>
+            </div>
+
+            <div id="ongletEncadrant" class="row cache">
+                <div class="col-md-6">
+                    <h4>Observations et recommandations</h4>
+                    <div id="observations"></div>
+                </div>
+                <div class="col-md-6">
+                    <h4>Réunions de suivi</h4>
+                    <div id="reunions"></div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
+<script src="../js/compte.js"></script>
 <script src="../js/commun.js"></script>
 <script src="../js/etudiant.js"></script>
 </body>
