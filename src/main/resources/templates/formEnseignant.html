@@ -7,42 +7,49 @@
 </head>
 <body>
 <section class="container" layout:fragment="content">
+   <div class="carte carte-formulaire">
    <h2 th:text="${enseignant.id == null} ? 'Ajouter un enseignant' : 'Modifier l’enseignant'"></h2>
+   <p class="texte-doux">Les champs marqués d’une étoile sont obligatoires.</p>
    <p class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></p>
-   <form class="col-md-6" th:action="@{/admin/enseignants}" th:object="${enseignant}" method="post">
+   <form th:action="@{/admin/enseignants}" th:object="${enseignant}" method="post">
       <input type="hidden" th:field="*{id}"/>
+      <div class="champs">
       <div class="form-group">
-         <label for="nom">Nom</label>
+         <label class="obligatoire" for="nom">Nom</label>
          <input class="form-control" type="text" th:field="*{nom}"/>
          <span class="red" th:errors="*{nom}"></span>
       </div>
       <div class="form-group">
-         <label for="prenom">Prénom</label>
+         <label class="obligatoire" for="prenom">Prénom</label>
          <input class="form-control" type="text" th:field="*{prenom}"/>
          <span class="red" th:errors="*{prenom}"></span>
       </div>
       <div class="form-group">
-         <label for="email">Email</label>
+         <label class="obligatoire" for="email">Email</label>
          <input class="form-control" type="email" th:field="*{email}"/>
          <span class="red" th:errors="*{email}"></span>
       </div>
       <div class="form-group">
-         <label for="specialite">Spécialité</label>
+         <label class="obligatoire" for="specialite">Spécialité</label>
          <input class="form-control" type="text" th:field="*{specialite}"/>
          <span class="red" th:errors="*{specialite}"></span>
       </div>
       <div class="form-group">
-         <label for="username">Login</label>
+         <label class="obligatoire" for="username">Login</label>
          <input class="form-control" type="text" id="username" name="username" th:value="${username}" required/>
       </div>
       <div class="form-group">
-         <label for="password">Mot de passe</label>
+         <label th:classappend="${enseignant.id == null} ? 'obligatoire'" for="password">Mot de passe</label>
          <input class="form-control" type="password" id="password" name="password" th:required="${enseignant.id == null}"/>
          <span class="help-block" th:if="${enseignant.id != null}">Laissez vide pour garder le mot de passe actuel</span>
       </div>
-      <button class="btn btn-primary" type="submit">Enregistrer</button>
-      <a class="btn btn-default" th:href="@{/admin/enseignants}">Annuler</a>
+      </div>
+      <div class="actions">
+         <button class="btn btn-primary" type="submit">Enregistrer</button>
+         <a class="btn btn-default" th:href="@{/admin/enseignants}">Annuler</a>
+      </div>
    </form>
+   </div>
 </section>
 </body>
 </html>
