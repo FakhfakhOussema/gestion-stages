@@ -7,36 +7,35 @@
 </head>
 <body>
 <section class="container" layout:fragment="content">
-   <h2>Statistiques</h2>
-   <p>Nombre total de stages : <strong th:text="${total}"></strong></p>
-   <p>Stages sans encadrant : <strong th:text="${sansEncadrant}"></strong></p>
-   <div class="row">
-      <div class="col-md-4">
+   <div class="entete"><h2>Statistiques</h2></div>
+   <div class="chiffres">
+      <div class="chiffre"><strong th:text="${total}"></strong>Stages au total</div>
+      <div class="chiffre" th:classappend="${sansEncadrant > 0} ? 'chiffre-alerte'"><strong th:text="${sansEncadrant}"></strong>Sans encadrant</div>
+   </div>
+   <div class="colonnes">
+      <div class="carte">
          <h3>Par statut</h3>
-         <table class="table table-striped">
-            <tr th:each="l : ${parStatut}">
-               <td th:text="${l.libelle}"></td>
-               <td class="text-right" th:text="${l.total}"></td>
-            </tr>
-         </table>
+         <div class="ligne-stat" th:each="l : ${parStatut}">
+            <div><span th:text="#{${'statut.' + l.libelle}}"></span><strong th:text="${l.total}"></strong></div>
+            <div class="jauge"><span th:style="${'width:' + (l.total * 100 / total) + '%'}"></span></div>
+         </div>
+         <p class="texte-doux" th:if="${#lists.isEmpty(parStatut)}">Aucune donnée pour le moment.</p>
       </div>
-      <div class="col-md-4">
+      <div class="carte">
          <h3>Par entreprise</h3>
-         <table class="table table-striped">
-            <tr th:each="l : ${parEntreprise}">
-               <td th:text="${l.libelle}"></td>
-               <td class="text-right" th:text="${l.total}"></td>
-            </tr>
-         </table>
+         <div class="ligne-stat" th:each="l : ${parEntreprise}">
+            <div><span th:text="${l.libelle}"></span><strong th:text="${l.total}"></strong></div>
+            <div class="jauge"><span th:style="${'width:' + (l.total * 100 / total) + '%'}"></span></div>
+         </div>
+         <p class="texte-doux" th:if="${#lists.isEmpty(parEntreprise)}">Aucune donnée pour le moment.</p>
       </div>
-      <div class="col-md-4">
+      <div class="carte">
          <h3>Par enseignant</h3>
-         <table class="table table-striped">
-            <tr th:each="l : ${parEnseignant}">
-               <td th:text="${l.libelle}"></td>
-               <td class="text-right" th:text="${l.total}"></td>
-            </tr>
-         </table>
+         <div class="ligne-stat" th:each="l : ${parEnseignant}">
+            <div><span th:text="${l.libelle}"></span><strong th:text="${l.total}"></strong></div>
+            <div class="jauge"><span th:style="${'width:' + (l.total * 100 / total) + '%'}"></span></div>
+         </div>
+         <p class="texte-doux" th:if="${#lists.isEmpty(parEnseignant)}">Aucune donnée pour le moment.</p>
       </div>
    </div>
 </section>

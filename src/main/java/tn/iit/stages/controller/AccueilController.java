@@ -1,12 +1,20 @@
 package tn.iit.stages.controller;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import jakarta.servlet.http.HttpServletRequest;
+import tn.iit.stages.service.StageService;
 
 @Controller
 public class AccueilController {
+
+	private final StageService stageService;
+
+	public AccueilController(StageService stageService) {
+		this.stageService = stageService;
+	}
 
 	@GetMapping("/login")
 	public String login() {
@@ -23,8 +31,10 @@ public class AccueilController {
 		return "redirect:/etudiant/index.html";
 	}
 
+	// tableau de bord : les mêmes chiffres que la page des statistiques
 	@GetMapping("/admin")
-	public String admin() {
+	public String admin(Model model) {
+		model.addAllAttributes(stageService.statistiques());
 		return "index";
 	}
 }

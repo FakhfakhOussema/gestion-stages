@@ -7,31 +7,39 @@
 </head>
 <body>
 <section class="container" layout:fragment="content">
-   <h2>Enseignants</h2>
+   <div class="entete">
+      <h2>Enseignants</h2>
+      <a class="btn btn-primary" th:href="@{/admin/enseignants/nouveau}">Ajouter un enseignant</a>
+   </div>
    <p class="alert alert-success" th:if="${message}" th:text="${message}"></p>
    <p class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></p>
-   <p><a class="btn btn-success" th:href="@{/admin/enseignants/nouveau}">Ajouter un enseignant</a></p>
-   <table class="table table-striped">
+   <div class="recherche">
+      <input class="form-control" type="search" id="filtre" placeholder="Filtrer par nom ou spécialité" aria-label="Filtrer par nom ou spécialité"/>
+   </div>
+   <div class="carte tableau">
+   <table class="table">
       <thead>
       <tr><th>Nom</th><th>Prénom</th><th>Email</th><th>Spécialité</th><th>Login</th><th>Actions</th></tr>
       </thead>
       <tbody>
-      <tr th:each="e : ${enseignants}">
+      <tr th:each="e : ${enseignants}" th:attr="data-texte=${e.nom + ' ' + e.prenom + ' ' + e.specialite}">
          <td th:text="${e.nom}"></td>
          <td th:text="${e.prenom}"></td>
          <td th:text="${e.email}"></td>
          <td th:text="${e.specialite}"></td>
          <td th:text="${e.utilisateur?.username}"></td>
-         <td>
+         <td><div class="actions">
             <a class="btn btn-default btn-sm" th:href="@{/admin/enseignants/{id}(id=${e.id})}">Modifier</a>
-            <form style="display: inline" th:action="@{/admin/enseignants/{id}/supprimer(id=${e.id})}" method="post"
+            <form th:action="@{/admin/enseignants/{id}/supprimer(id=${e.id})}" method="post"
                   onsubmit="return confirm('Supprimer l’enseignant ?')">
                <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
             </form>
-         </td>
+         </div></td>
       </tr>
+      <tr th:if="${#lists.isEmpty(enseignants)}"><td class="texte-doux" colspan="6">Aucun enseignant pour le moment.</td></tr>
       </tbody>
    </table>
+   </div>
 </section>
 </body>
 </html>

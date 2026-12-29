@@ -7,12 +7,15 @@
 </head>
 <body>
 <section class="container" layout:fragment="content">
+   <div class="carte carte-formulaire">
    <h2 th:text="${entreprise.id == null} ? 'Ajouter une entreprise' : 'Modifier l’entreprise'"></h2>
+   <p class="texte-doux">Les champs marqués d’une étoile sont obligatoires.</p>
    <p class="alert alert-danger" th:if="${erreur}" th:text="${erreur}"></p>
-   <form class="col-md-6" th:action="@{/admin/entreprises}" th:object="${entreprise}" method="post">
+   <form th:action="@{/admin/entreprises}" th:object="${entreprise}" method="post">
       <input type="hidden" th:field="*{id}"/>
+      <div class="champs">
       <div class="form-group">
-         <label for="raisonSociale">Raison sociale</label>
+         <label class="obligatoire" for="raisonSociale">Raison sociale</label>
          <input class="form-control" type="text" th:field="*{raisonSociale}"/>
          <span class="red" th:errors="*{raisonSociale}"></span>
       </div>
@@ -31,9 +34,13 @@
          <input class="form-control" type="text" th:field="*{telephone}"/>
          <span class="red" th:errors="*{telephone}"></span>
       </div>
-      <button class="btn btn-primary" type="submit">Enregistrer</button>
-      <a class="btn btn-default" th:href="@{/admin/entreprises}">Annuler</a>
+      </div>
+      <div class="actions">
+         <button class="btn btn-primary" type="submit">Enregistrer</button>
+         <a class="btn btn-default" th:href="@{/admin/entreprises}">Annuler</a>
+      </div>
    </form>
+   </div>
 </section>
 </body>
 </html>
