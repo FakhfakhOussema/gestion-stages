@@ -1,0 +1,158 @@
+/* Style commun à toutes les pages, ajouté après Bootstrap */
+
+:root {
+	--principal: #0f5e63;
+	--principal-fonce: #0a464a;
+	--principal-clair: #e3f0f0;
+	--texte: #1e2b2e;
+	--texte-doux: #5a6b6f;
+	--bordure: #d9e1e1;
+	--fond: #f3f6f6;
+	--vert: #1f7a4d;
+	--orange: #a85a00;
+	--rouge: #b3261e;
+}
+
+body {
+	background: var(--fond);
+	color: var(--texte);
+	font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+	font-size: 15px;
+	padding-bottom: 48px;
+}
+
+h1, h2, h3, h4 { font-weight: 600; }
+h2 { font-size: 26px; margin: 0; }
+h3 { font-size: 18px; margin: 0 0 16px; }
+h4 { font-size: 16px; margin: 0 0 12px; }
+a { color: var(--principal); }
+a:hover { color: var(--principal-fonce); }
+label { font-weight: 600; }
+.texte-doux, .text-muted, .help-block { color: var(--texte-doux); }
+.red { color: var(--rouge); }
+
+/* Focus visible au clavier */
+a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible {
+	outline: 3px solid #7fb9bd;
+	outline-offset: 2px;
+}
+
+/* Barre du haut */
+.barre { background: var(--principal); margin-bottom: 28px; }
+.barre .container { display: flex; align-items: center; gap: 24px; min-height: 60px; }
+.barre .container::before, .barre .container::after { display: none; }
+.marque, .marque:hover, .marque:focus { color: #fff; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.menu { display: flex; flex: 1; gap: 4px; list-style: none; margin: 0; overflow-x: auto; padding: 4px; }
+.menu a { border-radius: 6px; color: #d5e8e9; display: block; padding: 8px 12px; text-decoration: none; white-space: nowrap; }
+.menu a:hover { background: var(--principal-fonce); color: #fff; }
+.menu a.actif { background: #fff; color: var(--principal-fonce); font-weight: 600; }
+
+/* Nom, rôle et déconnexion */
+.compte { margin-left: auto; position: relative; }
+.compte summary { align-items: center; border-radius: 6px; color: #fff; cursor: pointer; display: flex; gap: 10px; list-style: none; padding: 6px 12px; }
+.compte summary::-webkit-details-marker { display: none; }
+.compte summary::after { border: 5px solid transparent; border-top-color: #fff; content: ""; margin-top: 5px; }
+.compte summary:hover, .compte[open] summary { background: var(--principal-fonce); }
+.compte summary:focus-visible { outline: 3px solid #7fb9bd; }
+.compte summary strong, .compte summary small { display: block; line-height: 1.3; white-space: nowrap; }
+.compte summary small { color: #d5e8e9; }
+.compte-menu { background: #fff; border: 1px solid var(--bordure); border-radius: 8px; box-shadow: 0 6px 20px rgba(30, 43, 46, .18); margin-top: 6px; min-width: 200px; padding: 14px; position: absolute; right: 0; z-index: 20; }
+
+/* Titre de page avec son action principale */
+.entete { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 20px; }
+
+/* Carte blanche */
+.carte { background: #fff; border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 20px; padding: 20px; }
+.carte-formulaire h2 { margin-bottom: 8px; }
+.carte-formulaire { margin-left: auto; margin-right: auto; max-width: 760px; }
+
+/* Boutons et champs */
+.btn { border-radius: 6px; font-weight: 600; }
+.btn-primary, .btn-success { background: var(--principal); border-color: var(--principal); }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active,
+.btn-success:hover, .btn-success:focus, .btn-success:active { background: var(--principal-fonce) !important; border-color: var(--principal-fonce) !important; }
+.btn-default { border-color: var(--bordure); color: var(--texte); }
+.btn-danger { background: #fff; border-color: #e2b6b3; color: var(--rouge); }
+.btn-danger:hover, .btn-danger:focus { background: var(--rouge); border-color: var(--rouge); }
+.form-control { border-color: #b9c6c7; border-radius: 6px; box-shadow: none; color: var(--texte); }
+.form-control:focus { border-color: var(--principal); box-shadow: none; }
+textarea.form-control { min-height: 84px; resize: vertical; }
+.obligatoire::after { color: var(--rouge); content: " *"; }
+.champs { display: grid; gap: 0 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.champs .large { grid-column: 1 / -1; }
+.actions { display: flex; gap: 8px; }
+
+/* Listes */
+.recherche { display: flex; gap: 8px; margin-bottom: 16px; max-width: 460px; }
+.tableau { overflow-x: auto; }
+.tableau .table { margin: 0; }
+.table > thead > tr > th { border-bottom: 1px solid var(--bordure); color: var(--texte-doux); font-size: 13px; }
+.table > tbody > tr > td { border-top: 1px solid #edf1f1; vertical-align: middle; }
+.table > tbody > tr:first-child > td { border-top: 0; }
+.table > tbody > tr:hover { background: #f8fafa; }
+.table .actions form { margin: 0; }
+.encadrant { display: flex; gap: 6px; margin: 0; }
+.encadrant select { min-width: 140px; }
+.nowrap { white-space: nowrap; }
+
+/* Messages */
+.alert { border-radius: 8px; }
+.alert-success { background: #e6f4ec; border-color: #b5dcc6; color: #155b38; }
+.alert-danger { background: #fcebea; border-color: #efc0bd; color: #8c1d17; }
+
+/* Étiquettes de statut */
+.etiquette { background: #e9eded; border-radius: 12px; color: #435255; display: inline-block; font-size: 13px; font-weight: 600; padding: 2px 10px; white-space: nowrap; }
+.statut-EN_COURS, .type-OBSERVATION { background: var(--principal-clair); color: var(--principal-fonce); }
+.statut-TERMINE { background: #e0f2e8; color: #155b38; }
+.type-RECOMMANDATION { background: #fdf0de; color: #7f4400; }
+
+/* Chiffres clés */
+.chiffres { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 20px; }
+.chiffre { background: #fff; border: 1px solid var(--bordure); border-radius: 10px; padding: 16px 20px; }
+.chiffre strong { display: block; font-size: 30px; line-height: 1.2; }
+.chiffre-alerte strong { color: var(--orange); }
+
+/* Parcours de création d'un stage */
+.parcours { counter-reset: parcours; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); list-style: none; margin: 0; padding: 0; }
+.parcours a { border: 1px solid var(--bordure); border-radius: 8px; color: var(--texte); display: block; height: 100%; padding: 16px; text-decoration: none; }
+.parcours a:hover { background: var(--principal-clair); border-color: var(--principal); }
+.parcours strong::before { color: var(--principal); content: counter(parcours) ". "; counter-increment: parcours; }
+.parcours span { color: var(--texte-doux); display: block; margin-top: 4px; }
+
+/* Barres des statistiques */
+.colonnes { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.ligne-stat { margin-bottom: 14px; }
+.ligne-stat div:first-child { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.jauge { background: #e6ecec; border-radius: 5px; height: 10px; overflow: hidden; }
+.jauge span { background: var(--principal); display: block; height: 100%; }
+
+/* Page d'erreur */
+.page-simple { margin: 9vh auto 0; max-width: 420px; padding: 0 16px; }
+.page-simple .carte { padding: 32px; }
+.page-simple h1 { font-size: 24px; margin: 0 0 4px; }
+
+/* Connexion : présentation à gauche, formulaire à droite */
+.connexion { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.page-connexion { padding: 0; }
+.presentation { background: var(--principal); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 48px 10%; }
+.presentation h1 { font-size: 36px; margin: 0 0 12px; }
+.presentation p { color: #d5e8e9; font-size: 17px; max-width: 420px; }
+.presentation ul { list-style: none; margin: 28px 0 0; max-width: 420px; padding: 0; }
+.presentation li { border-top: 1px solid #3a7d81; padding: 14px 0; }
+.presentation li strong, .presentation li span { display: block; }
+.presentation li span { color: #d5e8e9; }
+.formulaire-connexion { align-self: center; justify-self: center; max-width: 400px; padding: 32px 20px; width: 100%; }
+.formulaire-connexion h2 { margin-bottom: 6px; }
+.formulaire-connexion form { margin-top: 24px; }
+.formulaire-connexion .form-control, .formulaire-connexion .btn { height: 44px; }
+.mot-de-passe { display: flex; gap: 8px; }
+
+@media (max-width: 767px) {
+	.barre .container { flex-wrap: wrap; gap: 8px; padding-bottom: 8px; padding-top: 8px; }
+	.menu { flex-basis: 100%; order: 3; }
+	.connexion { grid-template-columns: 1fr; min-height: 0; }
+	.presentation { padding: 28px 20px; }
+	.presentation h1 { font-size: 26px; }
+	.presentation ul { display: none; }
+}
