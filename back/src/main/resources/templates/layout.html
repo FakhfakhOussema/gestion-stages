@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestion des stages</title>
+<link rel="stylesheet" th:href="@{/ssr/css/bootstrap.min.css}"/>
+<link rel="stylesheet" th:href="@{/ssr/css/style.css}"/>
+</head>
+<body>
+<nav class="barre">
+   <div class="container">
+      <a class="marque" th:href="@{/admin}">Gestion des stages</a>
+      <ul class="menu">
+         <li><a th:href="@{/admin}">Accueil</a></li>
+         <li><a th:href="@{/admin/entreprises}">Entreprises</a></li>
+         <li><a th:href="@{/admin/enseignants}">Enseignants</a></li>
+         <li><a th:href="@{/admin/etudiants}">Étudiants</a></li>
+         <li><a th:href="@{/admin/stages}">Stages</a></li>
+         <li><a th:href="@{/admin/statistiques}">Statistiques</a></li>
+      </ul>
+      <details class="compte" id="compte">
+         <summary><span><strong id="compteNom">Mon compte</strong><small id="compteRole"></small></span></summary>
+         <div class="compte-menu">
+            <p id="compteLogin" class="texte-doux"></p>
+            <form th:action="@{/logout}" method="post">
+               <button class="btn btn-danger btn-block" type="submit">Déconnexion</button>
+            </form>
+         </div>
+      </details>
+   </div>
+</nav>
+<section class="container" layout:fragment="content"></section>
+<script th:src="@{/ssr/js/compte.js}"></script>
+<script th:src="@{/ssr/js/admin.js}"></script>
+</body>
+</html>

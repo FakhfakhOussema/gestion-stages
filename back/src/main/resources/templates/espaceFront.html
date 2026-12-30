@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Espace sur le serveur front</title>
+<link rel="stylesheet" th:href="@{/ssr/css/bootstrap.min.css}"/>
+<link rel="stylesheet" th:href="@{/ssr/css/style.css}"/>
+</head>
+<body>
+<main class="page-simple">
+   <div class="carte">
+      <h1>Votre espace est sur le serveur front</h1>
+      <p>Vous êtes connecté directement au serveur back. Les pages de l'enseignant et de l'étudiant sont sur le serveur front.</p>
+      <a class="btn btn-primary" th:href="${frontUrl}">Ouvrir mon espace</a>
+      <form th:action="@{/logout}" method="post" style="margin-top: 12px">
+         <button class="btn btn-default" type="submit">Déconnexion</button>
+      </form>
+   </div>
+</main>
+</body>
+</html>

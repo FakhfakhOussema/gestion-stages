@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Connexion</title>
+<link rel="stylesheet" th:href="@{/ssr/css/bootstrap.min.css}"/>
+<link rel="stylesheet" th:href="@{/ssr/css/style.css}"/>
+</head>
+<body class="page-connexion">
+<div class="connexion">
+   <section class="presentation">
+      <h1>Gestion des stages</h1>
+      <p>Le suivi des stages, de l’affectation au rapport final.</p>
+      <ul>
+         <li><strong>Administrateur</strong><span>Gère les comptes, les entreprises et les stages</span></li>
+         <li><strong>Enseignant</strong><span>Suit ses étudiants et valide les étapes</span></li>
+         <li><strong>Étudiant</strong><span>Déclare son avancement et dépose ses livrables</span></li>
+      </ul>
+   </section>
+   <main class="formulaire-connexion">
+      <h2>Connexion</h2>
+      <p class="texte-doux">Votre espace s’ouvre selon votre rôle.</p>
+      <p class="alert alert-danger" role="alert" th:if="${param.error}">Login ou mot de passe incorrect</p>
+      <p class="alert alert-success" role="status" th:if="${param.logout}">Vous êtes déconnecté</p>
+      <form th:action="@{/login}" method="post">
+         <div class="form-group">
+            <label for="username">Login</label>
+            <input class="form-control" type="text" id="username" name="username" autocomplete="username" required autofocus/>
+         </div>
+         <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <div class="mot-de-passe">
+               <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required/>
+               <button class="btn btn-default" type="button" id="afficher" aria-controls="password">Afficher</button>
+            </div>
+         </div>
+         <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
+      </form>
+   </main>
+</div>
+<script>
+   // Affiche ou masque le mot de passe saisi
+   document.getElementById('afficher').addEventListener('click', e => {
+      const champ = document.getElementById('password');
+      const cache = champ.type === 'password';
+      champ.type = cache ? 'text' : 'password';
+      e.target.textContent = cache ? 'Masquer' : 'Afficher';
+   });
+</script>
+</body>
+</html>
