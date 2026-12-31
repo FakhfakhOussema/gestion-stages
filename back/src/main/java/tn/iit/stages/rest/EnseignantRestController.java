@@ -22,7 +22,7 @@ import tn.iit.stages.dto.StageDto;
 import tn.iit.stages.dto.SuiviDto;
 import tn.iit.stages.service.SuiviService;
 
-// Principal contient le login de l'enseignant connecté
+// Service web REST de l'enseignant connecté
 @RestController
 @RequestMapping("/api/enseignant")
 public class EnseignantRestController {

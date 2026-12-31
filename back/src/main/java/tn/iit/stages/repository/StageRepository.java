@@ -10,10 +10,10 @@ import tn.iit.stages.model.Stage;
 
 public interface StageRepository extends JpaRepository<Stage, Long> {
 
-	// stages encadrés par l'enseignant connecté
+	// retourner les stages encadrés par un enseignant, selon son login
 	List<Stage> findByEncadrantUtilisateurUsername(String username);
 
-	// stage de l'étudiant connecté
+	// retourner le stage d'un étudiant, selon son login
 	Optional<Stage> findByEtudiantUtilisateurUsername(String username);
 
 	boolean existsByEtudiantId(Long id);
@@ -24,7 +24,7 @@ public interface StageRepository extends JpaRepository<Stage, Long> {
 
 	Optional<Stage> findByEtudiantId(Long id);
 
-	// statistiques : une ligne par statut, par entreprise et par enseignant
+	// compter les stages par statut, par entreprise et par enseignant
 	@Query("select s.statut as libelle, count(s) as total from Stage s group by s.statut")
 	List<Statistique> compterParStatut();
 

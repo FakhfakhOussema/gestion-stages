@@ -1,4 +1,4 @@
-/* Style commun à toutes les pages, ajouté après Bootstrap */
+/* Style commun à toutes les pages */
 
 :root {
 	--principal: #0f5e63;
@@ -31,7 +31,7 @@ label { font-weight: 600; }
 .texte-doux, .text-muted, .help-block { color: var(--texte-doux); }
 .red { color: var(--rouge); }
 
-/* Focus visible au clavier */
+/* Élément sélectionné au clavier */
 a:focus-visible, button:focus-visible, .btn:focus-visible, input:focus-visible,
 select:focus-visible, textarea:focus-visible {
 	outline: 3px solid #7fb9bd;
@@ -59,10 +59,10 @@ select:focus-visible, textarea:focus-visible {
 .compte summary small { color: #d5e8e9; }
 .compte-menu { background: #fff; border: 1px solid var(--bordure); border-radius: 8px; box-shadow: 0 6px 20px rgba(30, 43, 46, .18); margin-top: 6px; min-width: 200px; padding: 14px; position: absolute; right: 0; z-index: 20; }
 
-/* Titre de page avec son action principale */
+/* Titre de la page */
 .entete { align-items: center; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; margin-bottom: 20px; }
 
-/* Carte blanche */
+/* Cadres */
 .carte { background: #fff; border: 1px solid var(--bordure); border-radius: 10px; margin-bottom: 20px; padding: 20px; }
 .carte-formulaire h2 { margin-bottom: 8px; }
 .carte-formulaire { margin-left: auto; margin-right: auto; max-width: 760px; }
@@ -107,13 +107,13 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 .statut-TERMINE { background: #e0f2e8; color: #155b38; }
 .type-RECOMMANDATION { background: #fdf0de; color: #7f4400; }
 
-/* Chiffres clés */
+/* Chiffres du tableau de bord */
 .chiffres { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 20px; }
 .chiffre { background: #fff; border: 1px solid var(--bordure); border-radius: 10px; padding: 16px 20px; }
 .chiffre strong { display: block; font-size: 30px; line-height: 1.2; }
 .chiffre-alerte strong { color: var(--orange); }
 
-/* Parcours de création d'un stage */
+/* Étapes de création d'un stage */
 .parcours { counter-reset: parcours; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); list-style: none; margin: 0; padding: 0; }
 .parcours a { border: 1px solid var(--bordure); border-radius: 8px; color: var(--texte); display: block; height: 100%; padding: 16px; text-decoration: none; }
 .parcours a:hover { background: var(--principal-clair); border-color: var(--principal); }
@@ -132,7 +132,7 @@ textarea.form-control { min-height: 84px; resize: vertical; }
 .page-simple .carte { padding: 32px; }
 .page-simple h1 { font-size: 24px; margin: 0 0 4px; }
 
-/* Connexion : présentation à gauche, formulaire à droite */
+/* Page de connexion */
 .connexion { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
 .page-connexion { padding: 0; }
 .presentation { background: var(--principal); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 48px 10%; }

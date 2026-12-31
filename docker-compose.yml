@@ -9,13 +9,13 @@ services:
     volumes:
       - donnees:/var/lib/mysql
     healthcheck:
-      # 127.0.0.1 : attendre le vrai démarrage de MySQL, pas son initialisation
+      # vérifier que MySQL est prêt
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u stages -p$$MYSQL_PASSWORD --silent"]
       interval: 5s
       timeout: 5s
       retries: 30
 
-  # Serveur back : Spring Boot. Le port 8080 donne accès aux pages Thymeleaf et à l'API, même sans le front.
+  # Serveur back : Spring Boot
   back:
     build: ./back
     ports:
@@ -30,7 +30,7 @@ services:
       db:
         condition: service_healthy
 
-  # Serveur front : Apache. C'est l'adresse normale de l'application.
+  # Serveur front : Apache
   front:
     build: ./front
     ports:

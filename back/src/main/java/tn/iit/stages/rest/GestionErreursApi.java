@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import tn.iit.stages.service.IntrouvableException;
 
-// Transforme les erreurs de l'API en réponse JSON : { "message": "..." }
+// Retourner les erreurs de l'API au format JSON
 @RestControllerAdvice(basePackages = "tn.iit.stages.rest")
 public class GestionErreursApi {
 
@@ -22,7 +22,7 @@ public class GestionErreursApi {
 		return Map.of("message", e.getBindingResult().getAllErrors().get(0).getDefaultMessage());
 	}
 
-	// JSON illisible, date ou type inconnu
+	// données JSON illisibles
 	@ExceptionHandler(HttpMessageNotReadableException.class)
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public Map<String, String> requeteIllisible() {

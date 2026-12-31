@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import tn.iit.stages.model.Utilisateur;
 import tn.iit.stages.repository.UtilisateurRepository;
 
-// Spring Security appelle ce service pour chercher le compte pendant la connexion
+// Récupérer le compte de l'utilisateur pendant la connexion
 @Service
 public class UtilisateurDetailsService implements UserDetailsService {
 

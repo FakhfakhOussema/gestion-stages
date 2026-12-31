@@ -5,7 +5,7 @@ async function chargerStage() {
 function afficherSuivi(suivi) {
     document.getElementById('contenu').classList.remove('cache');
     afficherResume(suivi, 'Encadrant', suivi.stage.encadrant || 'non affecté');
-    // le curseur part du dernier avancement déclaré
+    // placer le curseur sur le dernier avancement déclaré
     choisirPourcentage(suivi.avancements.length ? suivi.avancements[0].pourcentage : 0);
 
     afficherListe('etapes', suivi.etapes, e => modeleEtape(e), 'Aucune étape.');

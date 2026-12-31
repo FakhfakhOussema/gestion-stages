@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tn.iit.stages.dto.CompteDto;
 import tn.iit.stages.service.CompteService;
 
-// Accessible aux trois rôles, uniquement pour son propre compte
+// Service web REST du compte connecté
 @RestController
 @RequestMapping("/api/compte")
 public class CompteRestController {

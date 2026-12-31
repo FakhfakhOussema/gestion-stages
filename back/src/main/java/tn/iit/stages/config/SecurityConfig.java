@@ -25,17 +25,17 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http
-			// désactivé comme dans l'atelier 6 (limite de sécurité citée dans le rapport)
+			// désactiver la protection contre CSRF
 			.csrf(csrf -> csrf.disable())
-			// chaque rôle a son espace (les pages de l'enseignant et de l'étudiant sont sur le serveur front)
+			// autoriser chaque adresse selon le rôle de l'utilisateur
 			.authorizeHttpRequests(auth -> auth
-				// CSS et JS des pages Thymeleaf
+				// fichiers CSS et JavaScript accessibles sans connexion
 				.requestMatchers("/ssr/**").permitAll()
 				.requestMatchers("/admin/**").hasRole("ADMIN")
 				.requestMatchers("/api/enseignant/**").hasRole("ENSEIGNANT")
 				.requestMatchers("/api/etudiant/**").hasRole("ETUDIANT")
 				.anyRequest().authenticated())
-			// l'adresse "/" redirige ensuite selon le rôle
+			// page de connexion et page ouverte après la connexion
 			.formLogin(form -> form
 				.loginPage("/login")
 				.defaultSuccessUrl("/", true)
@@ -43,7 +43,7 @@ public class SecurityConfig {
 			.logout(logout -> logout
 				.logoutSuccessUrl("/login?logout")
 				.permitAll())
-			// sans connexion : code 401 pour l'API, page de connexion pour le reste
+			// utilisateur non connecté : code 401 pour l'API, page de connexion pour les autres adresses
 			.exceptionHandling(ex -> ex
 				.defaultAuthenticationEntryPointFor(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED),
 						new AntPathRequestMatcher("/api/**"))

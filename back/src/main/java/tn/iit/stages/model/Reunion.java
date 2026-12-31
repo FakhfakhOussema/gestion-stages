@@ -23,7 +23,7 @@ public class Reunion {
 	@NotBlank(message = "Le sujet est obligatoire")
 	private String sujet;
 
-	// rempli après la réunion
+	// compte rendu facultatif
 	@Column(length = 1000)
 	private String compteRendu;
 

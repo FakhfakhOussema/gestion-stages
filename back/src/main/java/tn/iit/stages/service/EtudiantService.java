@@ -24,7 +24,7 @@ public class EtudiantService {
 		this.compteService = compteService;
 	}
 
-	// recherche par nom ou prénom (mot clé vide : tous)
+	// rechercher par nom ou prénom, ou retourner tous les étudiants si le mot clé est vide
 	public List<Etudiant> chercher(String motCle) {
 		return etudiantRepos.findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(motCle, motCle);
 	}

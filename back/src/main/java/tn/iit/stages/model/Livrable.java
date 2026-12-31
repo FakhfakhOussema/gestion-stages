@@ -20,7 +20,7 @@ public class Livrable {
 	@NotBlank(message = "Le titre est obligatoire")
 	private String titre;
 
-	// seuls les liens web sont acceptés
+	// accepter seulement un lien qui commence par http:// ou https://
 	@NotBlank(message = "Le lien est obligatoire")
 	@Pattern(regexp = "https?://.+", message = "Le lien doit commencer par http:// ou https://")
 	private String lien;

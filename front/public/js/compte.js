@@ -1,4 +1,4 @@
-// Affiche le nom et le rôle de l'utilisateur connecté dans la barre du haut
+// Afficher le nom et le rôle de l'utilisateur connecté
 const ROLES = { ADMIN: 'Administrateur', ENSEIGNANT: 'Enseignant', ETUDIANT: 'Étudiant' };
 const menuCompte = document.getElementById('compte');
 
@@ -9,9 +9,9 @@ fetch('/api/compte')
         document.getElementById('compteRole').textContent = ROLES[compte.role];
         document.getElementById('compteLogin').textContent = 'Login : ' + compte.login;
     })
-    .catch(() => { /* la barre garde « Mon compte » et la déconnexion reste possible */ });
+    .catch(() => { /* garder le texte par défaut */ });
 
-// Ferme la liste avec un clic ailleurs ou la touche Échap
+// Fermer le menu avec un clic ailleurs ou la touche Échap
 document.addEventListener('click', e => {
     if (!menuCompte.contains(e.target)) menuCompte.open = false;
 });

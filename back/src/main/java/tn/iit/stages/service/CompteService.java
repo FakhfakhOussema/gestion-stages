@@ -10,7 +10,7 @@ import tn.iit.stages.repository.EnseignantRepository;
 import tn.iit.stages.repository.EtudiantRepository;
 import tn.iit.stages.repository.UtilisateurRepository;
 
-// Comptes de connexion
+// Gérer les comptes de connexion
 @Service
 public class CompteService {
 
@@ -34,7 +34,7 @@ public class CompteService {
 		return new Utilisateur(username, encoder.encode(password), role);
 	}
 
-	// un mot de passe vide signifie : garder l'ancien
+	// modifier le compte et garder l'ancien mot de passe si le nouveau est vide
 	public void modifier(Utilisateur compte, String username, String password) {
 		if (username.isBlank())
 			throw new GestionException("Le login est obligatoire");
@@ -46,7 +46,7 @@ public class CompteService {
 			compte.setPassword(encoder.encode(password));
 	}
 
-	// nom et rôle de l'utilisateur connecté ; l'administrateur n'a que son login
+	// retourner le nom et le rôle de l'utilisateur connecté
 	public CompteDto connecte(String login) {
 		Role role = utilisateurRepos.findByUsername(login)
 				.orElseThrow(() -> new IntrouvableException("Compte introuvable")).getRole();

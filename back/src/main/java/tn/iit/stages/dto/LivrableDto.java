@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import tn.iit.stages.model.Livrable;
 
-// la date est fixée par le serveur
+// date fixée par le serveur
 public record LivrableDto(Long id,
 		@NotBlank(message = "Le titre est obligatoire")
 		@Size(max = 150, message = "Le titre est limité à 150 caractères") String titre,

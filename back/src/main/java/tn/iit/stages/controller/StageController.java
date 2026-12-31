@@ -38,7 +38,7 @@ public class StageController {
 		this.entrepriseService = entrepriseService;
 	}
 
-	// le formulaire choisit un étudiant existant, il ne modifie pas ses champs
+	// interdire au formulaire de modifier les champs de l'étudiant
 	@InitBinder
 	public void initBinder(WebDataBinder binder) {
 		binder.setDisallowedFields("*.*");
@@ -98,7 +98,7 @@ public class StageController {
 		return "statistiques";
 	}
 
-	// listes déroulantes du formulaire
+	// placer dans le modèle les listes déroulantes du formulaire
 	private String formulaire(Model model) {
 		model.addAttribute("etudiants", etudiantService.chercher(""));
 		model.addAttribute("enseignants", enseignantService.lister());

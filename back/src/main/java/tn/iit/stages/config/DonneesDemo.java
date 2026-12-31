@@ -31,7 +31,7 @@ import tn.iit.stages.repository.StageRepository;
 import tn.iit.stages.repository.UtilisateurRepository;
 import tn.iit.stages.service.SuiviService;
 
-// Comptes et stages de démonstration, créés si app.demo=true (jamais pendant les tests)
+// Créer des comptes et des stages de démonstration si app.demo=true
 @Component
 @ConditionalOnProperty(name = "app.demo", havingValue = "true")
 public class DonneesDemo implements CommandLineRunner {
@@ -96,7 +96,7 @@ public class DonneesDemo implements CommandLineRunner {
 				aujourdhui.minusDays(20), stage));
 	}
 
-	// le mot de passe de démonstration est le même que le login
+	// créer un compte dont le mot de passe est égal au login
 	private Utilisateur compte(String login, Role role) {
 		return new Utilisateur(login, encoder.encode(login), role);
 	}

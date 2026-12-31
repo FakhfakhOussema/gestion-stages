@@ -9,7 +9,7 @@ import tn.iit.stages.model.Role;
 import tn.iit.stages.model.Utilisateur;
 import tn.iit.stages.repository.UtilisateurRepository;
 
-// Crée le premier compte administrateur au démarrage
+// Créer le compte administrateur au démarrage
 @Component
 public class AdminInit implements CommandLineRunner {
 

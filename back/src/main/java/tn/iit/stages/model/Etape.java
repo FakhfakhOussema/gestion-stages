@@ -23,7 +23,7 @@ public class Etape {
 
 	private boolean validee;
 
-	// vide tant que l'étape n'est pas validée
+	// null si l'étape n'est pas validée
 	private LocalDate dateValidation;
 
 	@NotNull(message = "Le stage est obligatoire")

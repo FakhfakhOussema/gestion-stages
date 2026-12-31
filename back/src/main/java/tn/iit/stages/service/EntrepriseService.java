@@ -30,7 +30,7 @@ public class EntrepriseService {
 	}
 
 	public void enregistrer(Entreprise saisie) {
-		// modification : vérifier que l'élément existe
+		// vérifier que l'entreprise à modifier existe
 		if (saisie.getId() != null)
 			trouver(saisie.getId());
 		entrepriseRepos.save(saisie);

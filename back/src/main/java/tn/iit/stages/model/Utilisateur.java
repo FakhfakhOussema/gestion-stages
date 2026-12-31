@@ -20,7 +20,7 @@ public class Utilisateur {
 	@Column(unique = true, nullable = false)
 	private String username;
 
-	// mot de passe crypté avec BCrypt
+	// mot de passe haché avec BCrypt
 	@Column(nullable = false)
 	private String password;
 

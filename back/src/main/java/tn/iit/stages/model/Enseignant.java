@@ -29,7 +29,7 @@ public class Enseignant {
 	@NotBlank(message = "La spécialité est obligatoire")
 	private String specialite;
 
-	// le compte est enregistré et supprimé avec la personne
+	// compte enregistré et supprimé avec l'enseignant
 	@OneToOne(cascade = CascadeType.ALL)
 	private Utilisateur utilisateur;
 

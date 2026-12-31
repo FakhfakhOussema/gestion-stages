@@ -9,7 +9,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import tn.iit.stages.model.Avancement;
 
-// la date est fixée par le serveur
+// date fixée par le serveur
 public record AvancementDto(Long id, LocalDate date,
 		@NotNull(message = "Le pourcentage est obligatoire")
 		@Min(value = 0, message = "Le pourcentage est entre 0 et 100")

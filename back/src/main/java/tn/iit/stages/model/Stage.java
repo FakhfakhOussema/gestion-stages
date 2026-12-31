@@ -36,13 +36,13 @@ public class Stage {
 	@Enumerated(EnumType.STRING)
 	private StatutStage statut = StatutStage.PREVU;
 
-	// un étudiant a au plus un stage
+	// un seul stage par étudiant
 	@NotNull(message = "L'étudiant est obligatoire")
 	@OneToOne
 	@JoinColumn(unique = true)
 	private Etudiant etudiant;
 
-	// l'encadrant peut être affecté plus tard
+	// encadrant facultatif
 	@ManyToOne
 	private Enseignant encadrant;
 

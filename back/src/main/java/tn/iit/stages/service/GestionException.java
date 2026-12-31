@@ -1,6 +1,6 @@
 package tn.iit.stages.service;
 
-// Règle de gestion non respectée : le message est affiché à l'administrateur
+// Exception levée quand une règle de gestion n'est pas respectée
 public class GestionException extends RuntimeException {
 
 	private static final long serialVersionUID = 1L;

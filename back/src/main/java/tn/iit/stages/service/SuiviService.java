@@ -51,14 +51,14 @@ public class SuiviService {
 		this.livrableRepos = livrableRepos;
 	}
 
-	// appelée juste après l'enregistrement d'un nouveau stage
+	// créer les étapes d'un nouveau stage
 	public void creerEtapesParDefaut(Stage stage) {
 		for (int i = 0; i < ETAPES.length; i++) {
 			etapeRepos.save(new Etape(ETAPES[i], i + 1, stage));
 		}
 	}
 
-	// appelée juste avant la suppression d'un stage
+	// supprimer tout le suivi d'un stage
 	public void supprimerSuivi(Stage stage) {
 		etapeRepos.deleteByStageId(stage.getId());
 		reunionRepos.deleteByStageId(stage.getId());
@@ -67,7 +67,7 @@ public class SuiviService {
 		livrableRepos.deleteByStageId(stage.getId());
 	}
 
-	// ---- Espace enseignant ----
+	// Méthodes de l'enseignant
 
 	public List<StageDto> stagesEncadres(String login) {
 		return stageRepos.findByEncadrantUtilisateurUsername(login).stream().map(StageDto::de).toList();
@@ -103,7 +103,7 @@ public class SuiviService {
 	public EtapeDto validerEtape(Long id, String login) {
 		Etape etape = etapeRepos.findById(id).orElseThrow(() -> new IntrouvableException("Étape introuvable"));
 		verifierEncadrant(etape.getStage(), login);
-		// une étape déjà validée garde sa première date
+		// garder la date de la première validation
 		if (!etape.isValidee()) {
 			etape.setValidee(true);
 			etape.setDateValidation(LocalDate.now());
@@ -111,7 +111,7 @@ public class SuiviService {
 		return EtapeDto.de(etape);
 	}
 
-	// ---- Espace étudiant ----
+	// Méthodes de l'étudiant
 
 	public SuiviDto suiviPourEtudiant(String login) {
 		return suivi(stageDeLEtudiant(login));
@@ -127,8 +127,6 @@ public class SuiviService {
 		Stage stage = stageDeLEtudiant(login);
 		return LivrableDto.de(livrableRepos.save(new Livrable(dto.titre(), dto.lien(), LocalDate.now(), stage)));
 	}
-
-	// ---- Méthodes internes ----
 
 	private Stage stageDeLEtudiant(String login) {
 		return stageRepos.findByEtudiantUtilisateurUsername(login)
@@ -148,7 +146,7 @@ public class SuiviService {
 		return reunion;
 	}
 
-	// un enseignant n'accède qu'aux stages qu'il encadre
+	// vérifier que l'enseignant connecté encadre le stage
 	private void verifierEncadrant(Stage stage, String login) {
 		if (stage.getEncadrant() == null || stage.getEncadrant().getUtilisateur() == null
 				|| !stage.getEncadrant().getUtilisateur().getUsername().equals(login)) {

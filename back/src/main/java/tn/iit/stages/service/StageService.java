@@ -35,14 +35,14 @@ public class StageService {
 	public void enregistrer(Stage stage) {
 		if (stage.getDateFin().isBefore(stage.getDateDebut()))
 			throw new GestionException("La date de fin doit être après la date de début");
-		// un étudiant a au plus un stage
+		// vérifier que l'étudiant n'a pas déjà un stage
 		stageRepos.findByEtudiantId(stage.getEtudiant().getId()).ifPresent(existant -> {
 			if (!existant.getId().equals(stage.getId()))
 				throw new GestionException("Cet étudiant a déjà un stage");
 		});
 		if (stage.getId() == null) {
 			stageRepos.save(stage);
-			// les étapes de suivi sont créées avec le stage
+			// créer les étapes de suivi du nouveau stage
 			suiviService.creerEtapesParDefaut(stage);
 		} else {
 			trouver(stage.getId());
@@ -50,7 +50,7 @@ public class StageService {
 		}
 	}
 
-	// affecter un enseignant à l'étudiant du stage (null : retirer l'encadrant)
+	// affecter un enseignant au stage, ou retirer l'encadrant si l'id est null
 	public void affecter(Long stageId, Long enseignantId) {
 		Stage stage = trouver(stageId);
 		if (enseignantId == null)

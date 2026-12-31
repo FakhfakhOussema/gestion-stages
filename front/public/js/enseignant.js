@@ -6,7 +6,7 @@ async function chargerStages() {
         '<button type="button" class="etudiant" data-stage="' + s.id + '" onclick="ouvrirStage(' + s.id + ')"><strong>'
         + echapper(s.etudiant) + '</strong><small>' + echapper(s.classe) + ', ' + echapper(s.sujet) + '</small></button>',
         'Aucun étudiant affecté.');
-    // le premier étudiant est ouvert directement
+    // afficher le premier étudiant de la liste
     if (stages.length) ouvrirStage(stages[0].id);
 }
 
@@ -48,7 +48,7 @@ function afficherDetail() {
     afficherListe('livrables', suiviCourant.livrables, modeleLivrable, 'Aucun livrable déposé.');
 }
 
-// Remplit le formulaire avec la réunion choisie
+// Remplir le formulaire avec la réunion choisie
 function modifierReunion(id) {
     const r = suiviCourant.reunions.find(x => x.id === id);
     document.getElementById('reunionId').value = r.id;

@@ -24,12 +24,12 @@ public class AccueilController {
 		return "login";
 	}
 
-	// chaque rôle est envoyé vers son espace ; les deux dernières pages sont sur le serveur front
+	// rediriger l'utilisateur vers la page de son rôle
 	@GetMapping("/")
 	public String accueil(HttpServletRequest request, Model model) {
 		if (request.isUserInRole("ADMIN"))
 			return "redirect:/admin";
-		// Apache ajoute cet en-tête : sans lui, le navigateur parle directement au back
+		// en-tête absent : la demande ne passe pas par le serveur front
 		if (request.getHeader("X-Forwarded-Host") == null) {
 			model.addAttribute("frontUrl", frontUrl);
 			return "espaceFront";
@@ -39,7 +39,7 @@ public class AccueilController {
 		return "redirect:/etudiant/index.html";
 	}
 
-	// tableau de bord : les mêmes chiffres que la page des statistiques
+	// afficher le tableau de bord avec les statistiques
 	@GetMapping("/admin")
 	public String admin(Model model) {
 		model.addAllAttributes(stageService.statistiques());

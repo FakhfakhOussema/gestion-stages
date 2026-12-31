@@ -77,7 +77,7 @@ class AdminStagesTests {
 	void creerUnStageCreeAussiSesEtapes() throws Exception {
 		creer();
 		assertThat(etapeRepos.count()).isEqualTo(4);
-		// un second stage pour le même étudiant est refusé
+		// refuser un second stage pour le même étudiant
 		mvc.perform(stage("2027-02-01", "2027-05-31")).andExpect(content().string(containsString("a déjà un stage")));
 	}
 
@@ -92,7 +92,7 @@ class AdminStagesTests {
 		mvc.perform(post("/admin/stages/" + stage.getId() + "/encadrant").param("enseignantId", enseignant.getId().toString()));
 		assertThat(stageRepos.findByEncadrantUtilisateurUsername("karim")).hasSize(1);
 		mvc.perform(get("/admin/stages")).andExpect(content().string(containsString("Gestion de stock")));
-		// le formulaire garde l'étudiant sélectionné
+		// vérifier que l'étudiant reste sélectionné dans le formulaire
 		mvc.perform(get("/admin/stages/" + stage.getId())).andExpect(content().string(
 				containsString("value=\"" + etudiant.getId() + "\" selected=\"selected\">Mariem Ben Salah")));
 		mvc.perform(get("/admin/statistiques")).andExpect(content().string(containsString("Karim Gharbi")));
@@ -102,7 +102,7 @@ class AdminStagesTests {
 	void unEtudiantAvecUnStageNEstPasSupprime() throws Exception {
 		Stage stage = creer();
 		mvc.perform(post("/admin/etudiants/" + etudiant.getId() + "/supprimer")).andExpect(flash().attributeExists("erreur"));
-		// après la suppression du stage et de son suivi, c'est possible
+		// supprimer le stage, puis l'étudiant
 		mvc.perform(post("/admin/stages/" + stage.getId() + "/supprimer"));
 		mvc.perform(post("/admin/etudiants/" + etudiant.getId() + "/supprimer")).andExpect(flash().attributeExists("message"));
 		assertThat(etapeRepos.count()).isZero();

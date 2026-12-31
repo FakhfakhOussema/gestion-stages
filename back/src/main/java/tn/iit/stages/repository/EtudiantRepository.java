@@ -9,7 +9,7 @@ import tn.iit.stages.model.Etudiant;
 
 public interface EtudiantRepository extends JpaRepository<Etudiant, Long> {
 
-	// recherche par nom ou prénom
+	// rechercher les étudiants par nom ou par prénom
 	List<Etudiant> findByNomContainingIgnoreCaseOrPrenomContainingIgnoreCase(String nom, String prenom);
 
 	Optional<Etudiant> findByUtilisateurUsername(String username);

@@ -1,6 +1,6 @@
-// Fonctions utilisées par les deux pages
+// Fonctions communes aux pages de l'enseignant et de l'étudiant
 
-// Appelle l'API REST et renvoie la réponse JSON, ou une erreur avec le message du serveur
+// Appeler l'API REST et retourner la réponse JSON
 async function appelerApi(url, methode = 'GET', corps = null) {
     const options = { method: methode, headers: { 'Accept': 'application/json' } };
     if (corps) {
@@ -18,14 +18,14 @@ async function appelerApi(url, methode = 'GET', corps = null) {
         try {
             message = JSON.parse(texte).message || message;
         } catch (e) {
-            // la réponse n'est pas du JSON : on garde le code d'erreur
+            // réponse sans JSON : garder le code d'erreur
         }
         throw new Error(message);
     }
     return texte ? JSON.parse(texte) : null;
 }
 
-// Exécute une action et affiche son résultat ou son erreur
+// Exécuter une action et afficher un message de réussite ou d'erreur
 async function executer(action, messageSucces) {
     try {
         await action();
@@ -35,14 +35,14 @@ async function executer(action, messageSucces) {
     }
 }
 
-// Évite que du texte saisi par un utilisateur soit interprété comme du HTML
+// Remplacer les caractères HTML du texte saisi
 function echapper(texte) {
     const div = document.createElement('div');
     div.textContent = texte == null ? '' : texte;
     return div.innerHTML.replace(/"/g, '&quot;');
 }
 
-// 2026-12-27 ou 2026-12-27T14:30:00 devient 27/12/2026 ou 27/12/2026 14:30
+// Afficher une date au format jour/mois/année, avec l'heure si elle existe
 function formaterDate(date) {
     if (!date) return '';
     const parties = date.split('T');
@@ -50,14 +50,14 @@ function formaterDate(date) {
     return parties[1] ? jour + ' ' + parties[1].substring(0, 5) : jour;
 }
 
-// Remplit un élément de la page, ou affiche un message si la liste est vide
+// Afficher une liste, ou un message si elle est vide
 function afficherListe(id, elements, modele, messageVide) {
     document.getElementById(id).innerHTML = elements.length
         ? elements.map(modele).join('')
         : '<p class="text-muted">' + messageVide + '</p>';
 }
 
-// Une réussite disparaît seule, une erreur reste affichée
+// Afficher un message et masquer les messages de réussite après un délai
 let minuteur;
 function afficherMessage(texte, type) {
     const zone = document.getElementById('message');
@@ -69,7 +69,7 @@ function afficherMessage(texte, type) {
     }
 }
 
-// Onglets : chaque bouton affiche le bloc dont l'id est dans data-onglet
+// Afficher le contenu de l'onglet choisi
 const boutonsOnglets = document.querySelectorAll('[data-onglet]');
 boutonsOnglets.forEach(bouton => bouton.addEventListener('click', () => {
     boutonsOnglets.forEach(b => {
@@ -81,7 +81,7 @@ boutonsOnglets.forEach(bouton => bouton.addEventListener('click', () => {
 const STATUTS = { PREVU: 'Prévu', EN_COURS: 'En cours', TERMINE: 'Terminé' };
 const TYPES = { OBSERVATION: 'Observation', RECOMMANDATION: 'Recommandation' };
 
-// Résumé du stage : une ligne par information importante
+// Afficher le résumé du stage
 function afficherResume(suivi, personne, nom) {
     const s = suivi.stage;
     const validees = suivi.etapes.filter(e => e.validee).length;
@@ -116,7 +116,6 @@ function modeleLivrable(l) {
         + echapper(l.titre) + '</a><span>' + formaterDate(l.dateDepot) + '</span></div></div>';
 }
 
-// actions : boutons ajoutés par la page de l'enseignant
 function modeleReunion(r, actions = '') {
     return '<div class="element"><div class="element-titre"><strong>' + echapper(r.sujet) + '</strong><span>'
         + formaterDate(r.dateHeure) + '</span></div>'

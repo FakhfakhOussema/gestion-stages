@@ -18,7 +18,7 @@ import tn.iit.stages.dto.ObservationDto;
 import tn.iit.stages.dto.SuiviDto;
 import tn.iit.stages.service.SuiviService;
 
-// Le stage est trouvé avec le login de l'étudiant connecté : aucun id à envoyer
+// Service web REST de l'étudiant connecté
 @RestController
 @RequestMapping("/api/etudiant")
 public class EtudiantRestController {

@@ -21,7 +21,7 @@ import tn.iit.stages.repository.EtudiantRepository;
 import tn.iit.stages.repository.StageRepository;
 import tn.iit.stages.service.SuiviService;
 
-// Prépare un stage encadré par "prof" et suivi par "sarra". Tout est annulé après chaque test.
+// Créer un stage avec son encadrant et son étudiant avant chaque test
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional

@@ -8,7 +8,7 @@ import jakarta.validation.constraints.Size;
 import tn.iit.stages.model.Observation;
 import tn.iit.stages.model.TypeObservation;
 
-// la date est fixée par le serveur
+// date fixée par le serveur
 public record ObservationDto(Long id, LocalDate date,
 		@NotNull(message = "Le type est obligatoire") TypeObservation type,
 		@NotBlank(message = "Le contenu est obligatoire")

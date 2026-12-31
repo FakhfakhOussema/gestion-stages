@@ -29,7 +29,7 @@ public class Etudiant {
 	@NotBlank(message = "La classe est obligatoire")
 	private String classe;
 
-	// le compte est enregistré et supprimé avec la personne
+	// compte enregistré et supprimé avec l'étudiant
 	@OneToOne(cascade = CascadeType.ALL)
 	private Utilisateur utilisateur;
 

@@ -1,4 +1,4 @@
-// Met en évidence la page ouverte dans le menu
+// Mettre en évidence la page ouverte dans le menu
 document.querySelectorAll('.menu a').forEach(lien => {
     const page = window.location.pathname;
     const adresse = lien.getAttribute('href');
@@ -8,7 +8,7 @@ document.querySelectorAll('.menu a').forEach(lien => {
     }
 });
 
-// Filtre les lignes d'un tableau pendant la saisie
+// Filtrer les lignes d'un tableau pendant la saisie
 const filtre = document.getElementById('filtre');
 if (filtre) {
     filtre.addEventListener('input', () => {

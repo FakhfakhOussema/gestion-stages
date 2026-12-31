@@ -27,7 +27,7 @@ public class EtudiantController {
 		this.etudiantService = etudiantService;
 	}
 
-	// le compte est géré par le service, jamais rempli directement par le formulaire
+	// interdire au formulaire de modifier le compte
 	@InitBinder
 	public void initBinder(WebDataBinder binder) {
 		binder.setDisallowedFields("utilisateur", "utilisateur.*");
